@@ -3,17 +3,35 @@ import Book from "../ui/Book";
 
 const Books = ({ books: initialBooks }) => {
   const [books, setBooks] = useState(initialBooks);
-  
+
   function filterBooks(filter) {
-    console.log(filter)
-    if (filter === 'LOW_TO_HIGH') {
-      setBooks(books.slice().sort((a, b) => (a.salePrice || a.originalPrice) - (b.salePrice || b.originalPrice)))
+    console.log(filter);
+    if (filter === "LOW_TO_HIGH") {
+      setBooks(
+        books
+          .slice()
+          .sort(
+            (a, b) =>
+              (a.salePrice || a.originalPrice) -
+              (b.salePrice || b.originalPrice),
+          ),
+      );
     }
-    if (filter === 'HIGH_TO_LOW') {
-      setBooks(books.slice().sort((a, b) => (b.salePrice || b.originalPrice) - (a.salePrice || a.originalPrice)))
+    if (filter === "HIGH_TO_LOW") {
+      setBooks(
+        books
+          .slice()
+          .sort(
+            (a, b) =>
+              (b.salePrice || b.originalPrice) -
+              (a.salePrice || a.originalPrice),
+          ),
+      );
     }
     if (filter === "RATING") {
-      setBooks(books.slice().sort((a, b) => Number(b.rating) - Number(a.rating)))
+      setBooks(
+        books.slice().sort((a, b) => Number(b.rating) - Number(a.rating)),
+      );
     }
   }
 
@@ -25,9 +43,13 @@ const Books = ({ books: initialBooks }) => {
             <div className="row">
               <div className="books__header">
                 <h2 className="section__title books__header--title">
-                  All Books
+                  All THE Books
                 </h2>
-                <select id="filter" defaultValue="DEFAULT" onChange={(event) => filterBooks(event.target.value)}>
+                <select
+                  id="filter"
+                  defaultValue="DEFAULT"
+                  onChange={(event) => filterBooks(event.target.value)}
+                >
                   <option value="" disabled>
                     Sort
                   </option>
