@@ -26,10 +26,10 @@ const Discounted = () => {
 
 export default Discounted;
 
-{
+
   /* <div className="books">
             {books.map((book) => {
               return <Book book={book} key={book.id} />
             })}
           </div> */
-}
+
