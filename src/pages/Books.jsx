@@ -43,7 +43,7 @@ const Books = ({ books: initialBooks }) => {
             <div className="row">
               <div className="books__header">
                 <h2 className="section__title books__header--title">
-                  All THE Books
+                  All Books
                 </h2>
                 <select
                   id="filter"
